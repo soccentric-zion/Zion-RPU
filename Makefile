@@ -73,14 +73,14 @@ clean: ## remove build directories
 docker-image: ## build the dev container
 	$(COMPOSE) build
 
-docker-build: ## build inside the container
+docker-build: docker-image ## build inside the container
 	$(COMPOSE) run --rm host make build
 
-docker-test: ## sanitizer tests inside the container
+docker-test: docker-image ## sanitizer tests inside the container
 	$(COMPOSE) run --rm host make sanitize
 
-docker-r5-check: ## ARM cross-compile + port syntax check inside the container
+docker-r5-check: docker-image ## ARM cross-compile + port syntax check inside the container
 	$(COMPOSE) run --rm host sh -c 'make arm-lib r5-syntax'
 
-docker-shell: ## shell in the dev container
+docker-shell: docker-image ## shell in the dev container
 	$(COMPOSE) run --rm host bash
