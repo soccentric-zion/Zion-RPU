@@ -1,6 +1,6 @@
 # Zion-RPU - developer entry points. The portable library and the host simulator build anywhere;
 # the Cortex-R5F image needs the AMD BSP (see doc/bringup-kv260.md).
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all
 JOBS ?= $(shell nproc)
 BUILD ?= build
 COMPOSE := docker compose -f docker/compose.yaml
@@ -84,3 +84,6 @@ docker-r5-check: docker-image ## ARM cross-compile + port syntax check inside th
 
 docker-shell: docker-image ## shell in the dev container
 	$(COMPOSE) run --rm host bash
+
+# Default target: Docker build
+all: docker-build
