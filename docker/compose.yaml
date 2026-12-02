@@ -1,0 +1,9 @@
+services:
+  host:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: zion-rpu-dev
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
