@@ -11,11 +11,12 @@ stages:
       $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y make git curl ca-certificates
       command -v docker >/dev/null 2>&1 || $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io
       docker buildx version >/dev/null 2>&1 || $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y docker-buildx
+      docker compose version >/dev/null 2>&1 || $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y docker-compose-v2
       $SUDO docker info >/dev/null 2>&1 || $SUDO systemctl start docker
   - name: build
     run: make docker-build
   - name: test
     run: make docker-test
   - name: lint
-    run: docker run --rm -v "$PWD":/workspace -w /workspace zion-rpu make lint
+    run: docker compose -f docker/compose.yaml run --rm host make lint
     allow_failure: true
