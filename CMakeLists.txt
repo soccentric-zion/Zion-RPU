@@ -1,5 +1,5 @@
 # Zion-RPU - Cortex-R5F real-time I/O firmware and portable zion-link library.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 cmake_minimum_required(VERSION 3.16)
 
 file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" ZION_RPU_VERSION_STRING LIMIT_COUNT 1)

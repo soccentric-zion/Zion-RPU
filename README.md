@@ -7,7 +7,7 @@ The firmware talks to [Zion-APU](https://github.com/soccentric-zion/Zion-APU) (`
 **RPMsg** endpoint named `zion-link`, using **FlatBuffers** messages. Both sides send a heartbeat to each other and
 log what they receive.
 
-MIT licensed. Part of the [Zion](https://github.com/soccentric-zion) platform.
+AGPL-3.0 licensed. Part of the [Zion](https://github.com/soccentric-zion) platform.
 
 ## What it does
 
@@ -73,3 +73,12 @@ it is not installed). Cross checks use `arm-none-eabi-gcc`.
 
 See the organisation's [contributing guide](https://github.com/soccentric-zion/.github/blob/main/CONTRIBUTING.md).
 Any change to `schema/zion_link.fbs` must land in both Zion-APU and Zion-RPU together.
+
+## License
+
+Dual licensed.
+
+- **AGPL-3.0-only:** free for personal use, education, research and prototyping. You can also ship it if you publish your source as the [AGPL](LICENSE) requires.
+- **Production license:** for products that keep their source closed, contact info@soccentric.com.
+
+Third-party code in this repository keeps its own license.
