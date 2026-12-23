@@ -2,7 +2,7 @@
  * @file zl_link.h
  * @brief Link liveness state machine (identical logic runs on the APU side).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Down -> Handshake -> Up <-> Degraded -> Lost -> Handshake ...
  *

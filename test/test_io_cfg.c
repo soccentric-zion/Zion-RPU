@@ -2,7 +2,7 @@
  * @file test_io_cfg.c
  * @brief I/O sampler and config validation tests.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "harness.h"
 #include "zion/rpu/zl_cfg.h"

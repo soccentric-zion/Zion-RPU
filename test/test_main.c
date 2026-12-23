@@ -2,7 +2,7 @@
  * @file test_main.c
  * @brief Test runner.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "harness.h"
 

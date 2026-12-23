@@ -2,7 +2,7 @@
  * @file gpio_port.c
  * @brief Real-time GPIO through the PS GPIO controller (XGpioPs), MIO pins from zion_rpu_board.h.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Reads and writes touch only the pins listed in the board header, using direct bank register
  * access so one I/O period costs a handful of loads/stores (no per-pin driver calls).

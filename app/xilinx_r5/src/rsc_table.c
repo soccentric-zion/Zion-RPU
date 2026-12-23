@@ -2,7 +2,7 @@
  * @file rsc_table.c
  * @brief Resource table read by Linux remoteproc: one rpmsg virtio device with two vrings.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * The vring addresses must equal the reserved-memory carve-outs in the device tree and the
  * addresses in lscript.ld. They come from zion_rpu_board.h so there is exactly one definition.

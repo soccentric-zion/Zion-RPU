@@ -2,7 +2,7 @@
  * @file zl_cfg.h
  * @brief Run-time configuration with range validation (SetConfig handling).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #ifndef ZION_RPU_ZL_CFG_H
 #define ZION_RPU_ZL_CFG_H

@@ -2,7 +2,7 @@
  * @file log_uart.c
  * @brief Console logging to the PS UART through xil_printf, serialised with a mutex.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "FreeRTOS.h"
 #include "semphr.h"

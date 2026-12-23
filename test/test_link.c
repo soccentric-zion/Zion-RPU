@@ -2,7 +2,7 @@
  * @file test_link.c
  * @brief Link state machine tests.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "harness.h"
 #include "zion/rpu/zl_link.h"

@@ -2,7 +2,7 @@
  * @file fault.c
  * @brief Abort/undefined-instruction handlers and FreeRTOS fault hooks with a persistent record.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * The record lives in a .noinit section that the linker script keeps out of .bss, so it survives
  * a remoteproc stop/start. The APU reads it back through Status.faults and the console log, which

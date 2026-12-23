@@ -2,7 +2,7 @@
  * @file main.c
  * @brief zion-rpu firmware entry: board bring-up, tasks, FreeRTOS scheduler.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Tasks
  *   io    (prio 6)  fixed-period pin sampling, debounce, output driving. Never blocks on I/O.

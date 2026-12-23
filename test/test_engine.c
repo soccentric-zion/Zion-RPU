@@ -2,7 +2,7 @@
  * @file test_engine.c
  * @brief Protocol engine tests with fake ports and a scripted peer.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "harness.h"
 #include "zion/rpu/zl_engine.h"

@@ -2,7 +2,7 @@
  * @file test_codec.c
  * @brief Codec round-trip, malformed-input and fuzz-lite tests.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include <stdlib.h>
 

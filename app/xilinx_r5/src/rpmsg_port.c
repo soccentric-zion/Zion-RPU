@@ -2,7 +2,7 @@
  * @file rpmsg_port.c
  * @brief OpenAMP RPMsg transport for the "zion-link" endpoint (RPU side, remote role).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Builds on the platform glue that ships with AMD's embeddedsw openamp example for the matching BSP
  * release (platform_info.c, zynqmp_r5_a53_rproc.c, helper.c): init_system(), platform_init(),

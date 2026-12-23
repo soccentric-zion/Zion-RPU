@@ -2,7 +2,7 @@
  * @file zl_engine.h
  * @brief zion-link protocol engine: handshake, heartbeat both ways, I/O reporting, control.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * The engine is OS-independent. A platform supplies zl_ports_t (clock, RPMsg send/recv,
  * GPIO, log) and drives two entry points:

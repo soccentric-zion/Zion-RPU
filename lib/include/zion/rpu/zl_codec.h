@@ -2,7 +2,7 @@
  * @file zl_codec.h
  * @brief FlatBuffers encode/decode for zion-link (flatcc backed).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Decoding always runs the FlatBuffers verifier (bounds, offsets, identifier,
  * union type) before any field is read, then copies into a zl_msg_t. Strings are

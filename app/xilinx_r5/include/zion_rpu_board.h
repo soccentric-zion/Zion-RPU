@@ -2,7 +2,7 @@
  * @file zion_rpu_board.h
  * @brief Board/platform constants for the KV260 (Zynq UltraScale+ K26) Cortex-R5F build.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Every hardware constant lives here. Values marked CONFIRM are carrier-card or device-tree
  * choices that must be checked against the actual design before the first run on hardware.

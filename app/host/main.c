@@ -2,7 +2,7 @@
  * @file main.c
  * @brief zion-rpu-sim: the RPU protocol engine on a Linux host over a Unix datagram socket.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Runs exactly the same zl_engine code as the Cortex-R5F firmware; only the ports
  * differ (socket instead of RPMsg, simulated pins instead of GPIO). Pair it with

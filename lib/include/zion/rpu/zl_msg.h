@@ -2,7 +2,7 @@
  * @file zl_msg.h
  * @brief Plain-C message model for the zion-link protocol (decoded form).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * The wire format is FlatBuffers (schema/zion_link.fbs). This header is the
  * in-memory form used by the rest of the firmware: decoding verifies the buffer

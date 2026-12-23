@@ -2,7 +2,7 @@
  * @file zl_link.c
  * @brief Link liveness state machine.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "zion/rpu/zl_link.h"
 

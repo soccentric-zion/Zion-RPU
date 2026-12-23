@@ -2,7 +2,7 @@
  * @file zion_rpu_app.h
  * @brief Internal interfaces between the R5 port's translation units.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #ifndef ZION_RPU_APP_H
 #define ZION_RPU_APP_H

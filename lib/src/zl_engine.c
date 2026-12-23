@@ -2,7 +2,7 @@
  * @file zl_engine.c
  * @brief zion-link protocol engine.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "zion/rpu/zl_engine.h"
 

@@ -2,7 +2,7 @@
  * @file zl_io.h
  * @brief Real-time I/O sampler: debounce, edge capture, period jitter statistics.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Pure logic. The platform's fixed-rate task reads the raw pin levels and calls
  * zl_io_sample() with a microsecond timestamp; the sampler never touches

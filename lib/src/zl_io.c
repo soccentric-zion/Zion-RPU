@@ -2,7 +2,7 @@
  * @file zl_io.c
  * @brief Real-time I/O sampler.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "zion/rpu/zl_io.h"
 

@@ -2,7 +2,7 @@
  * @file harness.h
  * @brief Minimal dependency-free unit test harness (runs on host and could run on target).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #ifndef ZION_RPU_TEST_HARNESS_H
 #define ZION_RPU_TEST_HARNESS_H

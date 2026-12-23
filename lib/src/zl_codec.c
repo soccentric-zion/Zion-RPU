@@ -2,7 +2,7 @@
  * @file zl_codec.c
  * @brief FlatBuffers encode/decode for zion-link (flatcc backed).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "zion/rpu/zl_codec.h"
 
