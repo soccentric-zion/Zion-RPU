@@ -13,6 +13,7 @@
 #include "openamp/open_amp.h"
 #include "openamp/remoteproc.h"
 #include "openamp/virtio.h"
+#include "rsc_table.h"
 #include "zion_rpu_board.h"
 
 #define NUM_VRINGS 2u
@@ -50,8 +51,8 @@ __attribute__((section(".resource_table"), used)) struct zr_resource_table zr_re
                .reserved = 0},
 };
 
-/* Used by the platform glue to locate the table. */
-void *zr_get_resource_table(int rsc_id, int *len)
+/* Used by AMD's platform_info.c to locate the table. */
+void *get_resource_table(int rsc_id, int *len)
 {
     (void)rsc_id;
     *len = (int)sizeof(zr_resources);

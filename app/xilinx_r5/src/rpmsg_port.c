@@ -68,19 +68,25 @@ int zr_rpmsg_init(void)
 {
     char *argv[1] = {(char *)"zion-rpu"};
 
-    if (init_system() != 0) {
-        return -1;
-    }
+    /* AMD's platform_init() already calls init_system(); platform_cleanup() calls
+     * cleanup_system(), so do not call either of them again here. */
     if (platform_init(1, argv, &s_platform) != 0) {
+        s_platform = NULL;
         return -2;
     }
     s_rpdev = platform_create_rpmsg_vdev(s_platform, 0, VIRTIO_DEV_DEVICE, NULL, NULL);
     if (s_rpdev == NULL) {
+        platform_cleanup(s_platform);
+        s_platform = NULL;
         return -3;
     }
     /* Fixed local address; the destination is learned from the first message the APU sends. */
     if (rpmsg_create_ept(&s_ept, s_rpdev, ZION_RPU_EPT_NAME, ZION_RPU_EPT_ADDR, RPMSG_ADDR_ANY, ept_cb, ept_unbind) !=
         0) {
+        platform_release_rpmsg_vdev(s_rpdev, s_platform);
+        s_rpdev = NULL;
+        platform_cleanup(s_platform);
+        s_platform = NULL;
         return -4;
     }
     s_ept_created = 1;
@@ -160,5 +166,4 @@ void zr_rpmsg_deinit(void)
         platform_cleanup(s_platform);
         s_platform = NULL;
     }
-    cleanup_system();
 }
