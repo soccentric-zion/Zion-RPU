@@ -60,7 +60,7 @@ it is not installed). Cross checks use `arm-none-eabi-gcc`.
 
 ## Status and limits
 
-- **Tested on the host:** the library (32 unit tests under ASan/UBSan, coverage ~87 %), the engine against fake ports,
+- **Tested on the host:** the library (34 unit tests under ASan/UBSan, coverage ~87 %), the engine against fake ports,
   and the full link against the real `zion-apud` through the simulator.
 - **Cross-compiled, not run:** `lib/` builds for Cortex-R5F with `-Werror` (about 16 KB of code).
 - **Compile-checked against stubs only:** the Cortex-R5F port in `app/xilinx_r5/`. It uses the FreeRTOS, XGpioPs and
