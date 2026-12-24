@@ -391,6 +391,40 @@ static void test_goodbye_and_link_down(void)
     teardown(&f, &e);
 }
 
+static void test_goodbye_does_not_transiently_go_up(void)
+{
+    fake_t f;
+    zl_engine_t e;
+    zl_msg_t m;
+    setup(&f, &e);
+    zl_engine_link_up(&e);
+    /* Handshake + Goodbye: no Up transition and no duplicate Hello. */
+    memset(&m, 0, sizeof(m));
+    m.type = ZL_MSG_GOODBYE;
+    m.msg_id = 50;
+    inject(&f, &m);
+    advance_ms(&f, &e, 1);
+    CHECK_EQ(zl_engine_link_state(&e), ZL_LINK_HANDSHAKE);
+    CHECK_EQ(e.link.transitions, 1u);
+    CHECK_EQ(count_type(&f, ZL_MSG_HELLO), 1);
+    /* Go Up, then Degraded, then Goodbye: exactly one transition. */
+    memset(&m, 0, sizeof(m));
+    m.type = ZL_MSG_HEARTBEAT;
+    inject(&f, &m);
+    advance_ms(&f, &e, 1);
+    CHECK_EQ(zl_engine_link_state(&e), ZL_LINK_UP);
+    advance_ms(&f, &e, 1100);
+    CHECK_EQ(zl_engine_link_state(&e), ZL_LINK_DEGRADED);
+    const uint32_t before = e.link.transitions;
+    memset(&m, 0, sizeof(m));
+    m.type = ZL_MSG_GOODBYE;
+    inject(&f, &m);
+    advance_ms(&f, &e, 1);
+    CHECK_EQ(zl_engine_link_state(&e), ZL_LINK_HANDSHAKE);
+    CHECK_EQ(e.link.transitions, before + 1u);
+    teardown(&f, &e);
+}
+
 void run_engine_tests(void)
 {
     RUN(test_link_up_sends_hello_and_heartbeat);
@@ -404,4 +438,5 @@ void run_engine_tests(void)
     RUN(test_io_edge_reporting);
     RUN(test_invalid_input_is_counted_not_fatal);
     RUN(test_goodbye_and_link_down);
+    RUN(test_goodbye_does_not_transiently_go_up);
 }

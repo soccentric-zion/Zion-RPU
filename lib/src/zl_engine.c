@@ -259,6 +259,14 @@ static void handle(zl_engine_t *e, const zl_msg_t *m)
     if (e->link.state == ZL_LINK_DOWN) {
         return; /* endpoint not bound; ignore stragglers */
     }
+    if (m->type == ZL_MSG_GOODBYE) {
+        /* Goodbye is a liveness event, but feeding it through on_rx() first
+         * would transiently report Up when the link was in Handshake or
+         * Degraded, before the goodbye returns it to Handshake. */
+        logf_(e, ZL_SEV_INFO, "rx Goodbye: %s", m->u.goodbye.reason);
+        on_state_change(e, zl_link_on_goodbye(&e->link, t));
+        return;
+    }
     changed = zl_link_on_rx(&e->link, t);
     on_state_change(e, changed);
 
@@ -290,10 +298,6 @@ static void handle(zl_engine_t *e, const zl_msg_t *m)
         (void)zl_link_note_boot(&e->link, m->u.hello_ack.boot_id);
         e->stats.incompatible_peer = !m->u.hello_ack.accepted;
         logf_(e, ZL_SEV_INFO, "rx HelloAck accepted=%d", m->u.hello_ack.accepted ? 1 : 0);
-        break;
-    case ZL_MSG_GOODBYE:
-        logf_(e, ZL_SEV_INFO, "rx Goodbye: %s", m->u.goodbye.reason);
-        on_state_change(e, zl_link_on_goodbye(&e->link, t));
         break;
     case ZL_MSG_HEARTBEAT:
         e->stats.hb_rx++;

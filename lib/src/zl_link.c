@@ -106,6 +106,7 @@ bool zl_link_on_goodbye(zl_link_t *l, uint64_t now_ms)
     if (l->state == ZL_LINK_DOWN) {
         return false;
     }
+    l->rx_count++;
     l->have_peer_seq = false;
     restart_window(l, now_ms);
     return set_state(l, ZL_LINK_HANDSHAKE);
