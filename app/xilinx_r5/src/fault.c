@@ -45,6 +45,12 @@ static inline uint32_t rd_ifar(void)
     __asm volatile("mrc p15, 0, %0, c6, c0, 2" : "=r"(v));
     return v;
 }
+static inline uint32_t rd_spsr(void)
+{
+    uint32_t v;
+    __asm volatile("mrs %0, spsr" : "=r"(v));
+    return v;
+}
 
 static void record(uint32_t kind, uint32_t lr)
 {
@@ -62,6 +68,7 @@ static void record(uint32_t kind, uint32_t lr)
     s_record.ifsr = rd_ifsr();
     s_record.ifar = rd_ifar();
     s_record.lr = lr;
+    s_record.spsr = rd_spsr();
     s_record.count++;
     strncpy(s_record.task, tn, sizeof(s_record.task) - 1u);
     xil_printf("\r\nFAULT kind=%u dfsr=%08x dfar=%08x ifsr=%08x ifar=%08x lr=%08x task=%s\r\n", (unsigned)kind,
