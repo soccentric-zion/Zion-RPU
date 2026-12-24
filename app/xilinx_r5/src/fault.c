@@ -88,9 +88,11 @@ void zr_fault_init(void)
         memset(&s_record, 0, sizeof(s_record));
         s_record.magic = ZION_RPU_FAULT_MAGIC;
     }
+    Xil_ExceptionInit();
     Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_DATA_ABORT_INT, abort_handler, (void *)1);
     Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_PREFETCH_ABORT_INT, abort_handler, (void *)2);
     Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_UNDEFINED_INT, abort_handler, (void *)3);
+    Xil_ExceptionEnable();
 }
 
 const zr_fault_record_t *zr_fault_previous(void)
