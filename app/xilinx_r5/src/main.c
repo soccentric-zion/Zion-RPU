@@ -143,14 +143,39 @@ static uint8_t p_tasks(void *c, zl_task_info_t *out, uint8_t max)
 
 /* ---- tasks ---------------------------------------------------------------------------------- */
 
+static uint32_t engine_io_period_us(void)
+{
+    uint32_t us;
+    p_lock(NULL);
+    us = s_engine.io.period_us;
+    p_unlock(NULL);
+    return us;
+}
+
 static void io_task(void *arg)
 {
     TickType_t last = xTaskGetTickCount();
+    uint32_t last_us = 0u;
     (void)arg;
     for (;;) {
-        TickType_t period = pdMS_TO_TICKS(s_engine.io.period_us / 1000u);
+        /* Read the period under the engine lock: SetConfig updates it from the
+         * link task. Round to the nearest 1 ms tick instead of truncating, and
+         * restart the delay schedule when SetConfig changes the period. */
+        const uint32_t us = engine_io_period_us();
+        if (us != last_us) {
+            last_us = us;
+            last = xTaskGetTickCount();
+        }
+        uint32_t ms = (us + 500u) / 1000u;
+        if (ms == 0u) {
+            ms = 1u;
+        }
+        TickType_t period = pdMS_TO_TICKS(ms);
+        if (period == 0u) {
+            period = 1u;
+        }
         zl_engine_io_tick(&s_engine);
-        vTaskDelayUntil(&last, period == 0u ? 1u : period);
+        vTaskDelayUntil(&last, period);
     }
 }
 
