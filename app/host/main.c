@@ -28,6 +28,11 @@
 #ifndef ZION_RPU_BUILD_ID
 #define ZION_RPU_BUILD_ID "host"
 #endif
+#ifndef ZION_RPU_VERSION_MAJOR
+#define ZION_RPU_VERSION_MAJOR 0
+#define ZION_RPU_VERSION_MINOR 1
+#define ZION_RPU_VERSION_PATCH 0
+#endif
 
 typedef struct {
     int fd;
@@ -214,9 +219,9 @@ int main(int argc, char **argv)
     ports.task_info = p_tasks;
 
     memset(&ec, 0, sizeof(ec));
-    ec.fw_version.major = 0;
-    ec.fw_version.minor = 1;
-    ec.fw_version.patch = 0;
+    ec.fw_version.major = ZION_RPU_VERSION_MAJOR;
+    ec.fw_version.minor = ZION_RPU_VERSION_MINOR;
+    ec.fw_version.patch = ZION_RPU_VERSION_PATCH;
     ec.build = ZION_RPU_BUILD_ID "-sim";
     ec.boot_id = (uint32_t)(mono_us() ^ (uint64_t)getpid());
     ec.capabilities = ZL_CAP_IO_SAMPLING | ZL_CAP_SET_OUTPUT | ZL_CAP_CONFIG | ZL_CAP_STATUS;

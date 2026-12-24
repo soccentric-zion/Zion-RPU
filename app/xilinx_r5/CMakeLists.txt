@@ -20,11 +20,7 @@ add_executable(${_fw}
 set_target_properties(${_fw} PROPERTIES SUFFIX .elf)
 target_include_directories(${_fw} PRIVATE include ${ZION_RPU_BSP_DIR}/include ${ZION_RPU_PLATFORM_GLUE_DIR})
 target_link_directories(${_fw} PRIVATE ${ZION_RPU_BSP_DIR}/lib)
-target_compile_definitions(${_fw} PRIVATE
-  ZION_RPU_BUILD_ID="${ZION_RPU_BUILD_ID}"
-  ZION_RPU_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
-  ZION_RPU_VERSION_MINOR=${PROJECT_VERSION_MINOR}
-  ZION_RPU_VERSION_PATCH=${PROJECT_VERSION_PATCH})
+target_compile_definitions(${_fw} PRIVATE ZION_RPU_BUILD_ID="${ZION_RPU_BUILD_ID}")
 # FreeRTOS tick is 1 kHz: a 1 ms I/O period is the floor (see board header)
 target_compile_definitions(zion_rpu_lib PUBLIC ZL_IO_PERIOD_MIN_US=1000u)
 target_compile_options(${_fw} PRIVATE -Wall -Wextra -Os -g)
