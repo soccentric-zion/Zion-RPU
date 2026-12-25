@@ -39,6 +39,16 @@ int zr_rpmsg_send(const uint8_t *buf, size_t len);
 int zr_rpmsg_recv(uint8_t *buf, size_t cap);
 void zr_rpmsg_deinit(void);
 
+/* ---- IPC benchmark service (second RPMsg endpoint "zion-bench") --------------------------- */
+int zr_bench_is_ready(void);
+int zr_bench_send(const uint8_t *buf, size_t len);
+int zr_bench_recv(uint8_t *buf, size_t cap);
+
+/* ---- IPC benchmark server glue (ipc_port.c) ----------------------------------------------- */
+void zr_ipc_init(void);
+void zr_ipc_poll(void);
+uint64_t zr_now_us(void);
+
 /* ---- faults ------------------------------------------------------------------------------- */
 typedef struct {
     uint32_t magic;

@@ -65,6 +65,11 @@ static uint64_t now_us(void *ctx)
     return (t * 1000000ull) / ZION_RPU_CPU_HZ;
 }
 
+uint64_t zr_now_us(void)
+{
+    return now_us(NULL);
+}
+
 /* ---- ports ---------------------------------------------------------------------------------- */
 
 static zl_engine_t s_engine;
@@ -196,6 +201,7 @@ static void link_task(void *arg)
         return;
     }
     zr_log(ZL_SEV_INFO, "rpmsg up, waiting for the APU (zion-apud) to bind endpoint " ZION_RPU_EPT_NAME);
+    zr_ipc_init();
 
     for (;;) {
         uint32_t wait = zl_engine_next_wake_ms(&s_engine);
@@ -203,6 +209,7 @@ static void link_task(void *arg)
             wait = ZION_RPU_LINK_POLL_MAX_MS;
         }
         zr_rpmsg_service(wait < 2u ? 2u : wait);
+        zr_ipc_poll();
 
         if (!started && zr_rpmsg_is_ready()) {
             zl_engine_link_up(&s_engine);

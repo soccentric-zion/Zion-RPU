@@ -15,6 +15,7 @@ int main(void)
     run_link_tests();
     run_io_cfg_tests();
     run_engine_tests();
+    run_ipc_tests();
     (void)printf("\n%d tests, %d failed\n", g_tests_run, g_tests_failed);
     return g_tests_failed == 0 ? 0 : 1;
 }

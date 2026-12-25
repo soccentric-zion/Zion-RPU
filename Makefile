@@ -8,7 +8,7 @@ CMAKE_FLAGS ?=
 GEN_DIR ?= $(BUILD)/generated
 FLATCC_INC ?= $(BUILD)/_deps/flatcc-src/include
 
-.PHONY: help build test sanitize coverage lint format format-check cppcheck schema-sync \
+.PHONY: help build test sanitize coverage lint format format-check cppcheck schema-sync ipc-sync \
         arm-lib r5-syntax r5 sim clean docker-image docker-build docker-test docker-r5-check docker-shell
 
 help: ## show this help
@@ -52,6 +52,9 @@ cppcheck: ## cppcheck on the library, simulator and R5 port
 
 schema-sync: ## verify schema/zion_link.fbs matches Zion-APU's copy
 	./scripts/check-schema-sync.sh ../Zion-APU/schema/zion_link.fbs
+
+ipc-sync: ## verify lib/include/zion/rpu/zp_proto.h matches Zion-APU's copy
+	./scripts/check-ipc-sync.sh ../Zion-APU/lib/include/zion/apu/zp_proto.h
 
 arm-lib: build ## cross-compile lib/ for Cortex-R5F (-Werror) and print object sizes
 	./scripts/check-arm-lib.sh $(GEN_DIR) $(FLATCC_INC)

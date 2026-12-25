@@ -13,7 +13,7 @@ endif()
 
 set(_fw zion-link-rpu)
 add_executable(${_fw}
-  src/main.c src/rpmsg_port.c src/gpio_port.c src/log_uart.c src/fault.c src/rsc_table.c
+  src/main.c src/rpmsg_port.c src/gpio_port.c src/log_uart.c src/fault.c src/rsc_table.c src/ipc_port.c
   ${ZION_RPU_PLATFORM_GLUE_DIR}/platform_info.c
   ${ZION_RPU_PLATFORM_GLUE_DIR}/zynqmp_r5_a53_rproc.c
   ${ZION_RPU_PLATFORM_GLUE_DIR}/helper.c)

@@ -40,5 +40,6 @@ void run_codec_tests(void);
 void run_link_tests(void);
 void run_io_cfg_tests(void);
 void run_engine_tests(void);
+void run_ipc_tests(void);
 
 #endif

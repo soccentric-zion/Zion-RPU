@@ -20,6 +20,13 @@ AGPL-3.0 licensed. Part of the [Zion](https://github.com/soccentric-zion) platfo
   fault record to a `.noinit` region that survives a remoteproc stop/start; the next boot prints it and counts it in `Status.faults`.
 - **No allocation after start-up.** The FlatBuffers builder is warmed up once; the engine and RPMsg ring use static storage.
 
+## IPC benchmark service
+
+`lib/src/ipc/` implements the portable RPU side of the `zion-ipc` benchmark app: a versioned
+framing header (`zp_proto.h`), one method plugin per communication method and the `zion-bench`
+OpenAMP endpoint glue. The host simulator is `zion-rpu-ipc-sim`. See
+[doc/ipc-benchmark.md](doc/ipc-benchmark.md).
+
 ## Layout
 
 ```

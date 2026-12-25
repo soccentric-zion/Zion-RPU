@@ -23,6 +23,7 @@
 #include "task.h"
 #include "zion_rpu_app.h"
 #include "zion_rpu_board.h"
+#include "zion/rpu/zp_proto.h"
 
 #define RX_SLOTS 8u
 
@@ -39,6 +40,36 @@ static int s_ept_created;
 
 static rx_slot_t s_rx[RX_SLOTS];
 static unsigned s_rx_head, s_rx_tail;
+
+/* Second endpoint: benchmark control/data channel (zion-bench). */
+#define BENCH_RX_SLOTS 8u
+typedef struct {
+    uint16_t len;
+    uint8_t data[512];
+} bench_slot_t;
+static struct rpmsg_endpoint s_bench_ept;
+static int s_bench_created;
+static bench_slot_t s_bench_rx[BENCH_RX_SLOTS];
+static unsigned s_bench_head, s_bench_tail;
+
+static int bench_cb(struct rpmsg_endpoint *ept, void *data, size_t len, uint32_t src, void *priv)
+{
+    (void)priv;
+    if (ept != NULL) {
+        ept->dest_addr = src;
+    }
+    if (len == 0u || len > 512u) {
+        return RPMSG_SUCCESS;
+    }
+    if ((s_bench_head - s_bench_tail) >= BENCH_RX_SLOTS) {
+        return RPMSG_SUCCESS;
+    }
+    bench_slot_t *slot = &s_bench_rx[s_bench_head % BENCH_RX_SLOTS];
+    memcpy(slot->data, data, len);
+    slot->len = (uint16_t)len;
+    s_bench_head++;
+    return RPMSG_SUCCESS;
+}
 
 static int ept_cb(struct rpmsg_endpoint *ept, void *data, size_t len, uint32_t src, void *priv)
 {
@@ -90,6 +121,11 @@ int zr_rpmsg_init(void)
         return -4;
     }
     s_ept_created = 1;
+    /* Second endpoint for the IPC benchmark app. Address 1026 is TODO(verify) on target. */
+    if (rpmsg_create_ept(&s_bench_ept, s_rpdev, ZP_ENDPOINT_NAME, ZP_RPU_EPT_ADDR, RPMSG_ADDR_ANY, bench_cb, NULL) ==
+        0) {
+        s_bench_created = 1;
+    }
     return 0;
 }
 
@@ -150,10 +186,42 @@ void zr_rpmsg_forget_peer(void)
     if (s_ept_created) {
         s_ept.dest_addr = RPMSG_ADDR_ANY;
     }
+    if (s_bench_created) {
+        s_bench_ept.dest_addr = RPMSG_ADDR_ANY;
+    }
+}
+
+int zr_bench_is_ready(void)
+{
+    return s_bench_created && is_rpmsg_ept_ready(&s_bench_ept);
+}
+
+int zr_bench_send(const uint8_t *buf, size_t len)
+{
+    if (!zr_bench_is_ready() || len == 0u || len > 512u) {
+        return -1;
+    }
+    return (rpmsg_send(&s_bench_ept, buf, (int)len) >= 0) ? 0 : -1;
+}
+
+int zr_bench_recv(uint8_t *buf, size_t cap)
+{
+    if (s_bench_tail == s_bench_head) {
+        return 0;
+    }
+    bench_slot_t *slot = &s_bench_rx[s_bench_tail % BENCH_RX_SLOTS];
+    const size_t n = (slot->len < cap) ? slot->len : cap;
+    memcpy(buf, slot->data, n);
+    s_bench_tail++;
+    return (int)n;
 }
 
 void zr_rpmsg_deinit(void)
 {
+    if (s_bench_created) {
+        rpmsg_destroy_ept(&s_bench_ept);
+        s_bench_created = 0;
+    }
     if (s_ept_created) {
         rpmsg_destroy_ept(&s_ept);
         s_ept_created = 0;
