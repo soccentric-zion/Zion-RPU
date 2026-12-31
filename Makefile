@@ -8,20 +8,22 @@ CMAKE_FLAGS ?=
 GEN_DIR ?= $(BUILD)/generated
 FLATCC_INC ?= $(BUILD)/_deps/flatcc-src/include
 
-.PHONY: help build test sanitize coverage lint format format-check cppcheck schema-sync ipc-sync \
-        arm-lib r5-syntax r5 sim clean docker-image docker-build docker-test docker-r5-check docker-shell
+.PHONY: help test sanitize coverage lint format format-check cppcheck schema-sync ipc-sync \
+        arm-lib r5-syntax r5 sim clean docker-image docker-build docker-test docker-r5-check docker-shell \
+        _host-build
 
 help: ## show this help
 	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | column -t -s "$$(printf '\t')"
 
-build: ## build the library, host simulator (zion-rpu-sim) and unit tests
+# Internal: native host build used inside the container and by the host-only targets.
+_host-build:
 	cmake -S . -B $(BUILD) $(CMAKE_FLAGS)
 	cmake --build $(BUILD) -j$(JOBS)
 
-test: build ## unit tests
+test: _host-build ## unit tests
 	ctest --test-dir $(BUILD) --output-on-failure
 
-sim: build ## run the simulator against a zion-apud sim transport (see README)
+sim: _host-build ## run the simulator against a zion-apud sim transport (see README)
 	./$(BUILD)/app/host/zion-rpu-sim --help || true
 
 sanitize: ## tests under AddressSanitizer + UBSan
@@ -56,10 +58,10 @@ schema-sync: ## verify schema/zion_link.fbs matches Zion-APU's copy
 ipc-sync: ## verify lib/include/zion/rpu/zp_proto.h matches Zion-APU's copy
 	./scripts/check-ipc-sync.sh ../Zion-APU/lib/include/zion/apu/zp_proto.h
 
-arm-lib: build ## cross-compile lib/ for Cortex-R5F (-Werror) and print object sizes
+arm-lib: _host-build ## cross-compile lib/ for Cortex-R5F (-Werror) and print object sizes
 	./scripts/check-arm-lib.sh $(GEN_DIR) $(FLATCC_INC)
 
-r5-syntax: build ## syntax-check the R5 port with arm-none-eabi-gcc against the stub headers
+r5-syntax: _host-build ## syntax-check the R5 port with arm-none-eabi-gcc against the stub headers
 	./scripts/check-r5-syntax.sh $(GEN_DIR) $(FLATCC_INC)
 
 r5: ## build zion-link-rpu.elf (needs BSP_DIR and GLUE_DIR, see doc/bringup-kv260.md)
@@ -76,8 +78,8 @@ clean: ## remove build directories
 docker-image: ## build the dev container
 	$(COMPOSE) build
 
-docker-build: docker-image ## build inside the container
-	$(COMPOSE) run --rm host make build
+docker-build: docker-image ## build inside the container (default)
+	$(COMPOSE) run --rm host make _host-build
 
 docker-test: docker-image ## sanitizer tests inside the container
 	$(COMPOSE) run --rm host make sanitize
@@ -89,7 +91,7 @@ docker-shell: docker-image ## shell in the dev container
 	$(COMPOSE) run --rm host bash
 
 # Default target: Docker build
-all: docker-build
+all: docker-build ## build the library, host simulator (zion-rpu-sim) and unit tests
 
 # Host prerequisites. Never uses sudo: Docker must already be installed and
 # the current user must be in the docker group. Everything else (buildx,
