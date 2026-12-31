@@ -120,3 +120,8 @@ docker-install: ## Verify Docker is installed and usable without sudo
 
 docker-lint: docker-image ## static checks inside the container
 	$(COMPOSE) run --rm host make lint
+
+# Standard fleet target: run the same stages as .basecamp.yml locally.
+.PHONY: ci
+ci: ## Run the Basecamp pipeline stages locally (setup, build, test, lint)
+	@./bootstrap.sh
