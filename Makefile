@@ -8,7 +8,7 @@ CMAKE_FLAGS ?=
 GEN_DIR ?= $(BUILD)/generated
 FLATCC_INC ?= $(BUILD)/_deps/flatcc-src/include
 
-.PHONY: help test sanitize coverage lint format format-check cppcheck schema-sync ipc-sync \
+.PHONY: help build test sanitize coverage lint format format-check cppcheck schema-sync ipc-sync \
         arm-lib r5-syntax r5 sim clean docker-image docker-build docker-test docker-r5-check docker-shell \
         _host-build
 
@@ -92,6 +92,8 @@ docker-shell: docker-image ## shell in the dev container
 
 # Default target: Docker build
 all: docker-build ## build the library, host simulator (zion-rpu-sim) and unit tests
+
+build: docker-build ## alias: standard fleet build target (= docker-build)
 
 # Host prerequisites. Never uses sudo: Docker must already be installed and
 # the current user must be in the docker group. Everything else (buildx,
