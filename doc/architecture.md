@@ -89,7 +89,7 @@ one `RSC_VDEV` rpmsg device with `VIRTIO_RPMSG_F_NS`, and the two vrings/notify 
 
 ## Build targets
 
-- `make build` / `make test` — host library, simulator and unit tests
+- `make` / `make test` — host library, simulator and unit tests
 - `make sanitize`, `make coverage`, `make lint`
 - `make arm-lib` — compile `lib/` for Cortex-R5F with `-Werror` and print object sizes
 - `make r5-syntax` — syntax-check the R5 port against the compile-check stubs

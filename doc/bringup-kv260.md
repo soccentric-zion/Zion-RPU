@@ -30,7 +30,7 @@ adjustments on the first board pass.
 ## Build
 
 ```bash
-make build                                   # host library/simulator/tests
+make                                         # host library/simulator/tests (Docker)
 make test                                    # unit tests
 make arm-lib                                 # cross-compile lib/ with -Werror
 make r5-syntax                               # syntax-check the R5 port against stubs

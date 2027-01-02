@@ -8,7 +8,7 @@ endpoint `zion-bench` (address `1026`, **TODO(verify)**) or the host simulator.
 ## Host
 
 ```bash
-make build
+make
 ./build/app/host/zion-rpu-ipc-sim --bind /tmp/rpu.sock --peer /tmp/apu.sock \
     --shm-dir /tmp/zion-shm --ipi-bind /tmp/ipir.sock --ipi-peer /tmp/ipia.sock
 ```
